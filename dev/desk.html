@@ -1,0 +1,33 @@
+<!doctype html><html><body style="margin:0;background:#222"><canvas id="c" width="1800" height="600"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { buildStool } from '/src/scenes/stoolBuilder.js';
+const q = new URLSearchParams(location.search);
+const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder);
+const g = await L.loadAsync('/models/heroine-animated.glb'); const model = g.scene;
+let sm; model.traverse(o => { if (o.isSkinnedMesh) { sm = o; o.frustumCulled = false; const t = o.material.map; o.material = new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: '#fff', emissiveIntensity: 0.45, roughness: 0.8, side: THREE.DoubleSide }); o.castShadow = true; } });
+const mixer = new THREE.AnimationMixer(model); const a = mixer.clipAction(g.animations.find(c => c.name === 'SitIdle')); a.play(); mixer.setTime(parseFloat(q.get('t') || '1.0')); model.updateMatrixWorld(true);
+// ---- measure the seated pose from posed (skinned) vertices
+const v = new THREE.Vector3(), hips = model.getObjectByName('mixamorigHips'); const hp = new THREE.Vector3(); hips.getWorldPosition(hp);
+const ys = [], buttY = [], thighY = [], feetY = [];
+for (let i = 0; i < sm.geometry.attributes.position.count; i++) {
+  sm.getVertexPosition(i, v); v.applyMatrix4(sm.matrixWorld); ys.push(v.y);
+  if (Math.abs(v.x) < 0.2 && v.y > hp.y - 0.3 && v.y < hp.y + 0.02 && v.z < hp.z + 0.08 && v.z > hp.z - 0.25) buttY.push(v.y);
+  if (Math.abs(v.x) < 0.3 && v.z > hp.z + 0.12 && v.z < hp.z + 0.4 && v.y < hp.y + 0.05 && v.y > hp.y - 0.25) thighY.push(v.y);
+}
+const pct = (arr, p) => { const s = [...arr].sort((x, y) => x - y); return s[Math.floor(s.length * p)]; };
+console.log('MEASURE hips', hp.toArray().map(n => n.toFixed(3)).join(','), '| mesh minY (feet soles)', Math.min(...ys).toFixed(3), '| pelvis-bottom p1', pct(buttY, 0.01).toFixed(3), 'p5', pct(buttY, 0.05).toFixed(3), '| thigh-underside p2', pct(thighY, 0.02).toFixed(3));
+const SEAT = parseFloat(q.get('seat') || '0.39');
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#1d1826'); scene.fog = new THREE.Fog('#1d1826', 6, 14);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshStandardMaterial({ color: '#3a3342', roughness: 0.8 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+scene.add(new THREE.HemisphereLight('#8a78c8', '#201522', 1.1)); const key = new THREE.DirectionalLight('#ffd9a8', 2.6); key.position.set(-2, 4, 3); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); scene.add(key);
+const stool = buildStool({ seatY: SEAT }); scene.add(stool); scene.add(model);
+console.log('STOOL seat top y =', SEAT);
+const r = new THREE.WebGLRenderer({ canvas: c, antialias: true, preserveDrawingBuffer: true }); r.setSize(1800, 600); r.autoClear = false; r.setScissorTest(true); r.shadowMap.enabled = true; r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping;
+const close = q.get('close'); const views = close ? [['side', 1.5708, 0.45, 1.9], ['side', 1.5708, 0.45, 1.9], ['3/4', 0.9, 0.45, 1.9], ['3/4', 0.9, 0.45, 1.9], ['front', 0.0, 0.45, 1.9], ['front', 0.0, 0.45, 1.9]] : [['front', 0, 0.9, 3.6], ['3/4 left', -0.8, 1.0, 3.4], ['side', 1.5708, 0.8, 3.4], ['3/4 back', 2.6, 1.0, 3.6], ['low side (seat/shin)', 1.2, 0.3, 2.6], ['high 3/4', 0.6, 2.2, 3.0]];
+const W = 1800 / views.length; const cam = new THREE.PerspectiveCamera(30, W / 600, 0.1, 40);
+views.forEach(([n, yaw, y, d], i) => { cam.position.set(Math.sin(yaw) * d, y, Math.cos(yaw) * d); cam.lookAt(0, close ? 0.4 : (n.startsWith('low') ? 0.4 : 0.6), 0); r.setViewport(i * W, 0, W, 600); r.setScissor(i * W, 0, W, 600); r.clear(); r.render(scene, cam); });
+window.__ready = true; window.__introDone = true;
+</script></body></html>

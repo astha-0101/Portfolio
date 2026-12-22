@@ -1,0 +1,10 @@
+.chapter {
+  position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 6rem var(--pad-x);
+  background: radial-gradient(ellipse at 50% 30%, rgba(60, 30, 100, 0.55), transparent 62%), linear-gradient(180deg, #0f0b18 0%, #17151f 50%, #0f0b18 100%);
+}
+.chapter:first-of-type { box-shadow: 0 -40px 80px -20px rgba(8, 6, 13, 0.9); }
+.chapter__frame { position: relative; width: min(46rem, 100%); padding: clamp(2rem, 5vw, 4rem); text-align: center; border: 1px solid rgba(212, 154, 69, 0.35); background: rgba(14, 11, 21, 0.6); }
+.chapter__frame::before { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(212, 154, 69, 0.14); pointer-events: none; }
+.chapter__frame .divider { margin-inline: auto; }
+.chapter__title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 4.4vw, 3rem); letter-spacing: 0.06em; text-transform: uppercase; color: var(--parchment); line-height: 1.15; }
+.chapter__note { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 1.25rem; color: rgba(233, 220, 199, 0.65); }
