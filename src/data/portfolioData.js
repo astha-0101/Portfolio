@@ -1,6 +1,6 @@
 /**
  * ════════════════════════════════════════════════════════════════════════════
- *  portfolioData.js — everything ABOUT YOU. Edit this file to change the content.
+ *  portfolioData.js — everything ABOUT ME. Edit this file to change the content.
  * ════════════════════════════════════════════════════════════════════════════
  *
  *  Look & behaviour live in siteConfig.js; model/image/audio paths live in assetsConfig.js.
@@ -330,22 +330,9 @@ export const socials = [
   { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/astha-singh-cse-core/', handle: 'astha-singh-cse-core' },
 ];
 
-/* ───────────────────────────────  CONTACT  ───────────────────────────────
- * The form needs somewhere to send messages. Choose ONE (or both):
- *
- *  A) formEndpoint — a form-backend URL. Easiest free options:
- *       Formspree  → https://formspree.io  (create a form, paste 'https://formspree.io/f/xxxxxxx')
- *       Web3Forms  → https://web3forms.com (also set `formAccessKey`)
- *     Messages are POSTed as JSON; the visitor sees a success / error state.
- *
- *  B) personal.email — if no endpoint is set, the button opens the visitor's mail app with the
- *     message pre-filled (a real "mailto:"). Works anywhere, no account needed.
- *
- * With neither set, the form shows a polite "not connected yet" message and points to your socials.
- */
+
 export const contact = {
   letter: 'Every great idea begins with a conversation. Let’s build something extraordinary.',
   formEndpoint: 'https://api.web3forms.com/submit',   // Web3Forms (free)
-  formAccessKey: '67ef2ec9-3790-4e9a-b40c-8147df6e5633',       // ← paste your Web3Forms access key here (it is meant to be public; lock it to your domain in the Web3Forms dashboard)
-  subjectPrefix: 'Portfolio message',
+  formAccessKey: '67ef2ec9-3790-4e9a-b40c-8147df6e5633',       
 };

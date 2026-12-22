@@ -95,5 +95,5 @@ export const owl = {
   wingspan: 0.2,       // owl size as a fraction of the screen width (0.12 – 0.3 looks right)
   showLetter: true,    // carry the little sealed letter
   sparkles: true,      // faint golden trail
-  showCredit: false,    // footer credit line (required by the owl model's licence — keep it on)
+  showCredit: false,   
 };

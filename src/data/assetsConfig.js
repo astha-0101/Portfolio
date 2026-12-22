@@ -1,6 +1,6 @@
 /**
  * ════════════════════════════════════════════════════════════════════════════
- *  assetsConfig.js — WHERE your files live. Paths are relative to the `public/` folder.
+ *  assetsConfig.js — WHERE files live. Paths are relative to the `public/` folder.
  *  To replace a model: drop the new file in public/models/ and change the path here.
  * ════════════════════════════════════════════════════════════════════════════
  */
